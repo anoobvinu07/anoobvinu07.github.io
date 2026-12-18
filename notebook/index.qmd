@@ -29,8 +29,8 @@ listing:
     exclude:
       listed: false
 
-  - id: workflows
-    contents: "workflows/*/*.qmd"
+  - id: popgen
+    contents: "popgen/*/*.qmd"
     sort: "date desc"
     type: default
     image-align: right
@@ -78,9 +78,9 @@ listing:
       listed: false
 ---
 
-## Workflows
+## Population genetics analysis
 
-::: {#workflows}
+::: {#popgen}
 :::
 
 ## Learning to code {#learn-to-code}

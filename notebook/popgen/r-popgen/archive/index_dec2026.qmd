@@ -148,7 +148,7 @@ By the end of this module you should be able to:
 - Know when to move from a plain R matrix to dedicated packages (`vcfR`, `adegenet`) for real VCF-scale data
 
 
-### R for bioinformatics quick reference
+### R for quick reference
 
 
 | Function/package | Purpose | Example |
@@ -171,14 +171,34 @@ By the end of this module you should be able to:
 
 
 ## Basics of population genetics via simulation  
-### A minimal SNP genotype matrix in R
+### A minimal SNP genotype matrix in R  
 
+#### 1. Random simulated population 
+
+Population with 1000 diploid indviduals at a locus with two alleles _A_ and _a_ using the _sample()_ function in _R_. Individual genotypes are represented as either _AA_, _Aa_, or _aa_. Using _set.seed()_ to make the simulation reproducible.   
+
+**Genotypes repsented as:** _AA_, _Aa_ and _aa_.  
+```{r}
+set.seed(123) 
+
+pop_1 <- data.frame(ind = paste0("ind_",1:1000),           # individuals id
+                    genotype = sample(c("AA", "Aa", "aa"), # possible genotype values
+                      size = 1000,                         # no. of individuals to simulate
+                      replace = TRUE ))                    # genotypes can  occur more than once
+                     
+
+
+head(pop_1) # peek into the pop_1 dataframe
+
+dim(pop_1) # dimensions of the data frame
+```
+#### 2. Under Hardy-Weinberg equilibrium   
 
 Genotypes at a biallelic SNP are usually coded as the count of the alternate allele: `0` (homozygous reference), `1` (heterozygous), `2` (homozygous alternate). Let's simulate a toy dataset — 30 individuals, 10 loci:
 
-
+**Genotypes repsented as:** _0_, _1_ and _2_.  
 ```{r}
-set.seed(123)
+
 n_ind  <- 30 # number of individuals
 n_loci <- 10 # number of SNP loci
 ```
@@ -250,16 +270,50 @@ geno[1:5, 1:5]
 ```
 
 
-### Allele frequencies
-
+### Allele frequencies   
 
 Allele frequency is the `proportion of all gene copies at a locus that are a particular allele`. 
 $$p + q =1$$ 
 
+#### 1. Random simulated population  
+
+**Genotypes repsented as:** _AA_, _Aa_ and _aa_.  
+
+```{r}
+str(pop_1) # structure of the data frame 
+
+# Convert the genotypes to factors
+pop_1$genotype <- as.factor(pop_1$genotype)
+
+tab <- table(pop_1$genotype)
+tab
+
+n_alleles <- 2 * nrow(pop_1)
+A_af <- (2 * tab[["AA"]] + tab[["Aa"]]) / n_alleles
+a_af <- 1 - A_af
+
+
+summary(pop_1$genotype) # get the count of each genotype
+
+num_inds <- 1000  # number of inds
+num_al <- 2000    # number of alleles 
+
+# Allele frequency of allele A in the population
+# A allele = [(AA x 2) + (Aa x 1)] / 2N
+A_af <- ((311*2) + 368)/num_al; A_af    
+
+# Allele frequency of allele a in the population
+# a allele = [(aa x 2) + (Aa x 1)] / 2N
+a_af <- 1 - A_af; a_af
+
+```
+
+
+#### 2. Under Hardy-Weinberg equilibrium   
 
 Each genotype value is the count of the alternate allele out of 2, so the mean genotype divided by 2 is the alternate allele frequency for that locus:
 
-
+**Genotypes repsented as:** _0_, _1_ and _2_. 
 ```{r}
 alt_freq <- colMeans(geno) / 2
 ref_freq <- 1 - alt_freq
